@@ -1,0 +1,50 @@
+---
+# Hybrid rules for sound (Sound template)
+
+metadata:
+  description: "Hybrid rules for sound (Sound template)"
+  data_type: 'UTS '
+  extension: uts
+  use_global_patterns: true
+
+fields:
+  Active:          { type: boolean, transform: int_to_bool, field_type: byte }
+  Continuous:      { type: boolean, transform: int_to_bool, field_type: byte }
+  Elevation:       { type: float, field_type: float }
+  Interval:        { type: unsigned_int, field_type: dword }
+  IntervalVrtn:    { type: unsigned_int, field_type: dword }
+  Looping:         { type: boolean, transform: int_to_bool, field_type: byte }
+  MaxDistance:     { type: float, field_type: float }
+  MinDistance:     { type: float, field_type: float }
+  PitchVariation:  { type: float, field_type: float }
+  Priority:        { type: unsigned_int, field_type: byte }
+  RandomRange:     { type: unsigned_int, field_type: dword }
+  Random:          { type: boolean, transform: int_to_bool, field_type: byte }
+  Tag:             { type: string, field_type: cexostring }
+  TemplateResRef:  { type: resource_reference, field_type: resref }
+  Times:           { type: collection, field_type: list }   # time-of-day windows
+  Volume:          { type: unsigned_int, field_type: byte }
+  VolumeVrtn:      { type: unsigned_int, field_type: byte }
+
+field_order:
+  - Active
+  - Continuous
+  - Elevation
+  - Interval
+  - IntervalVrtn
+  - Looping
+  - MaxDistance
+  - MinDistance
+  - PitchVariation
+  - Priority
+  - RandomRange
+  - Random
+  - Tag
+  - TemplateResRef
+  - Times
+  - Volume
+  - VolumeVrtn
+
+collections: {}
+references: {}
+hierarchy: {}

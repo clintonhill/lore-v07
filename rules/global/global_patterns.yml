@@ -1,0 +1,166 @@
+---
+# Global fallback pattern rules — applied when no type-specific field rule matches.
+# Priority: type-specific fields > global_patterns > unknown_field_fallback
+#
+# IMPORTANT: Glob patterns must be quoted to avoid YAML alias conflicts.
+# Use '*Pattern' not *Pattern to prevent YAML interpreting * as an alias reference.
+#
+# Migrated from gff.xform.virtual.lore global_patterns block
+
+global_patterns:
+  # --- Area reference fields ---
+  Area_Name:
+    type: resource_reference
+    field_type: resref
+
+  # --- Tile fields — MUST be int type, not byte ---
+  Tile_ID:
+    type: signed_int
+    field_type: int
+  Tile_Orientation:
+    type: signed_int
+    field_type: int
+  Tile_Height:
+    type: signed_int
+    field_type: int
+  Tile_MainLight1:
+    type: unsigned_int
+    field_type: byte
+  Tile_MainLight2:
+    type: unsigned_int
+    field_type: byte
+  Tile_SrcLight1:
+    type: unsigned_int
+    field_type: byte
+  Tile_SrcLight2:
+    type: unsigned_int
+    field_type: byte
+  Tile_AnimLoop1:
+    type: unsigned_int
+    field_type: byte
+  Tile_AnimLoop2:
+    type: unsigned_int
+    field_type: byte
+  Tile_AnimLoop3:
+    type: unsigned_int
+    field_type: byte
+
+  # --- Script reference patterns ---
+  '.*Script': { $ref: defaults.script_ref, field_type: resref }
+  'Script.*': { $ref: defaults.script_ref, field_type: resref }
+  'Script':   { $ref: defaults.script_ref, field_type: resref }
+  'On.*':     { $ref: defaults.script_ref, field_type: resref }
+
+  # --- Localized string patterns ---
+  '*Name':        { $ref: defaults.locstring_val, field_type: cexolocstring }
+  '*Description': { $ref: defaults.locstring_val, field_type: cexolocstring }
+  Description:    { $ref: defaults.locstring_val, field_type: cexolocstring }
+  LocalizedName:  { $ref: defaults.locstring_val, field_type: cexolocstring }
+  LocName:        { $ref: defaults.locstring_val, field_type: cexolocstring }
+  MapNote:        { $ref: defaults.locstring_val, field_type: cexolocstring }
+  DescIdentified: { $ref: defaults.locstring_val, field_type: cexolocstring }
+  'Desc*':        { $ref: defaults.locstring_val, field_type: cexolocstring }
+
+  # --- Variable table — appears in many object types ---
+  VarTable:
+    type: collection
+    field_type: list
+    transform: semantic_vartable
+    header: '# Variables & Quest Data'
+
+  # --- Dialog-specific fields ---
+  Text:       { $ref: defaults.locstring_val, field_type: cexolocstring }
+  Sound:      { $ref: defaults.resref_val, field_type: resref }
+  Speaker:    { $ref: defaults.string_val, field_type: cexostring }
+  Quest:      { $ref: defaults.string_val, field_type: cexostring }
+  Animation:  { type: unsigned_int, field_type: dword }
+  AnimLoop:   { type: unsigned_int, field_type: byte }
+  Delay:      { type: float, field_type: float }
+
+  # --- Common object fields ---
+  Comment:      { $ref: defaults.string_val, field_type: cexostring }
+  Plot:         { $ref: defaults.bool_byte, field_type: byte }
+  Cursed:       { $ref: defaults.bool_byte }
+  Appearance:   { type: unsigned_int, field_type: dword }
+  Conversation: { type: resource_reference, field_type: resref }
+
+  # --- GIT-specific field types ---
+  CurrentHP:    { type: signed_int, field_type: short }
+  HP:           { type: signed_int, field_type: short }
+  Faction:      { type: unsigned_int, field_type: dword }
+  KeyName:      { type: string, field_type: cexostring }
+  LoadScreenID: { type: unsigned_int, field_type: word }
+  PortraitId:   { type: unsigned_int, field_type: word }
+  Repos_PosX:   { type: unsigned_int, field_type: word }
+  Repos_Posy:   { type: unsigned_int, field_type: word }
+
+  # --- Spell memorization lists ---
+  'MemorizedList*':
+    type: collection
+    field_type: list
+    recursively_process_items: true
+    struct_id: 3
+
+  # --- Semantic spell/feat fields ---
+  Spell:          { $ref: defaults.spell_semantic }
+  SpellFlags:     { $ref: defaults.spell_flags_semantic }
+  SpellMetaMagic: { $ref: defaults.spell_metamagic_semantic }
+  Feat:           { $ref: defaults.feat_semantic }
+
+  # --- STRREF must stay dword (especially for palettes) ---
+  STRREF: { type: unsigned_int, field_type: dword }
+
+  # --- PropertiesList item sub-fields ---
+  PropertyName: { type: unsigned_int, field_type: word }
+  CostValue:    { type: unsigned_int, field_type: word }
+  Subtype:      { type: unsigned_int, field_type: word }
+
+  # --- Door / area compound field ---
+  GenericType_New: { type: unsigned_int, field_type: dword }
+
+  # --- Faction fields ---
+  FactionID1:   { type: unsigned_int, field_type: dword }
+  FactionID2:   { type: unsigned_int, field_type: dword }
+  FactionRep:   { type: unsigned_int, field_type: dword }
+  FactionGlobal: { type: unsigned_int, field_type: word }
+  FactionName:  { type: string, field_type: cexostring }
+
+  # --- Item state flags ---
+  Identified: { $ref: defaults.bool_byte, field_type: byte }
+  Stolen:     { $ref: defaults.bool_byte, field_type: byte }
+  Lootable:   { $ref: defaults.bool_byte, field_type: byte }
+
+  # --- Catch-all patterns (must remain lower priority than exact matches above) ---
+  '*Color':   { $ref: defaults.uint_byte, field_type: byte }
+  PaletteID:  { $ref: defaults.uint_byte, field_type: byte }
+  Tag:        { $ref: defaults.string_val, field_type: cexostring }
+  '*ResRef':  { $ref: defaults.resref_val, field_type: resref }
+  InventoryRes: { type: string, field_type: resref }
+  '*List':    { $ref: defaults.collection_val, field_type: list }
+  '*Cost':    { $ref: defaults.uint_dword, field_type: dword }
+
+  # --- Semantic lookup catch-alls ---
+  BaseItem: { $ref: defaults.base_item_semantic }
+  Class:    { $ref: defaults.class_semantic }
+  Race:     { $ref: defaults.race_semantic }
+
+  # --- Metadata preservation ---
+  __struct_id: { type: metadata, preserve: true }
+
+  # --- Conversation link fields ---
+  Active:      { type: resource_reference, field_type: resref }
+  Index:       { type: unsigned_int, field_type: dword }
+  IsChild:     { type: unsigned_int, field_type: byte }
+  LinkComment: { type: string, field_type: cexostring }
+
+  # --- Class/level progression fields ---
+  '*Level':   { type: direct_value, transform: extract_value, field_type: byte }
+  ClassLevel: { type: direct_value, transform: extract_value, field_type: short }
+  Rank:       { type: direct_value, transform: extract_value }
+
+  # --- Item stack/charge fields ---
+  Charges:   { $ref: defaults.uint_byte, field_type: byte }
+  StackSize: { $ref: defaults.uint_word, field_type: word }
+
+  # --- Armor part catch-all ---
+  'ArmorPart_*': { $ref: defaults.armor_part_semantic, field_type: byte }

@@ -1,0 +1,34 @@
+---
+# Faction transformation rules (FAC files)
+
+metadata:
+  description: "Hybrid rules for faction (Faction data)"
+  data_type: 'FAC '
+  extension: fac
+  use_global_patterns: true
+
+fields:
+  FactionList:
+    type: collection
+    field_type: list
+    fields:
+      FactionParentID:
+        type: unsigned_int
+        field_type: dword
+      FactionName:
+        type: string
+        field_type: cexostring
+      FactionGlobal:
+        type: unsigned_int
+        field_type: word
+  RepList:
+    type: collection
+    field_type: list
+
+field_order:
+  - FactionList
+  - RepList
+
+collections: {}
+references: {}
+hierarchy: {}

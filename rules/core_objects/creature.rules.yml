@@ -1,0 +1,606 @@
+---
+# Creature Template - NPCs, monsters, and characters with stats, equipment, and behavior
+
+metadata:
+  description: "🧙‍♂️ Creature Template - NPCs, monsters, and characters with stats, equipment, and behavior"
+  data_type: 'UTC '
+  extension: utc
+  use_global_patterns: true
+
+# 🎒 Equipment & Inventory Organization
+virtual_fields:
+  ItemList:
+    subdirectory: inventory
+    virtual_type: inventory_item
+    file_prefix: item
+    description: "Items carried in creature's inventory"
+  Equip_ItemList:
+    subdirectory: equipment
+    virtual_type: equipped_item
+    file_prefix: slot
+    description: "Equipped items and armor slots"
+
+# 🎯 Semantic Field Grouping for Enhanced Readability
+semantic_groups:
+  identity:
+    header: "🎭 Identity & Appearance"
+    order: 1
+    fields:
+      - FirstName
+      - LastName
+      - Tag
+      - TemplateResRef
+      - Race
+      - Gender
+      - Subrace
+      - Appearance_Type
+      - Appearance_Head
+      - Portrait_ID
+      - Phenotype
+      - BodyBag
+      - Comment
+  stats:
+    header: "📊 Core Attributes & Statistics"
+    order: 2
+    fields:
+      - Str
+      - Dex
+      - Con
+      - Int
+      - Wis
+      - Cha
+      - HitPoints
+      - MaxHitPoints
+      - Current_Hit_Points
+      - Max_Hit_Points
+      - NaturalAC
+      - ChallengeRating
+      - CRAdjust
+  classes_skills:
+    header: "🎓 Classes, Skills & Abilities"
+    order: 3
+    fields:
+      - ClassList
+      - SkillList
+      - FeatList
+      - SpecAbilityList
+      - StartingPackage
+  combat:
+    header: "⚔️ Combat & Defenses"
+    order: 4
+    fields:
+      - fortbonus
+      - refbonus
+      - willbonus
+      - IsImmortal
+      - NoPermDeath
+      - Disarmable
+      - Lootable
+      - Plot
+  behavior:
+    header: "🧠 AI Scripts & Behavior"
+    order: 5
+    fields:
+      - ScriptHeartbeat
+      - ScriptOnNotice
+      - ScriptSpellAt
+      - ScriptAttacked
+      - ScriptDamaged
+      - ScriptDisturbed
+      - ScriptEndRound
+      - ScriptDialogue
+      - ScriptSpawn
+      - ScriptRested
+      - ScriptDeath
+      - ScriptUserDefine
+      - ScriptOnBlocked
+  faction_social:
+    header: "🤝 Faction & Social"
+    order: 6
+    fields:
+      - FactionID
+      - GoodEvil
+      - LawfulChaotic
+      - Deity
+      - Conversation
+      - PerceptionRange
+      - WalkRate
+  equipment:
+    header: "🎒 Equipment & Inventory"
+    order: 7
+    virtual_fields:
+      - ItemList
+      - Equip_ItemList
+  technical:
+    header: "🔧 Technical Properties"
+    order: 8
+    fields:
+      - IsPC
+      - Interruptable
+      - DecayTime
+      - SoundSetFile
+      - Palette_ID
+      - TemplateList
+      - Tail_New
+      - Wings_New
+  variables:
+    header: "📊 Variables & Quest Data"
+    order: 9
+    fields:
+      - VarTable
+
+# 🎭 Creature Properties & Configuration
+fields:
+  # 👤 Basic Appearance & Identity
+  Appearance_Type:
+    $ref: defaults.appearance_semantic
+    description: "Base creature appearance model"
+  Appearance_Head:
+    type: unsigned_int
+    field_type: byte
+    description: "Head variation number"
+  BodyBag:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Leave corpse when killed"
+
+  # 🛡️ Armor Parts (Semantic values for armor appearance)
+  ArmorPart_Belt:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_LBicep:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_LFArm:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_LFoot:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_LHand:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_LShin:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_LShoul:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_LThigh:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_Neck:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_Pelvis:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_RBicep:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_RFArm:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_RFoot:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_RHand:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_Robe:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_RShin:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_RShoul:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_RThigh:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_Torso:
+    $ref: defaults.armor_part_semantic
+
+  # 🦴 Body Parts Visibility (for clothing/armor layering)
+  BodyPart_Belt:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Show belt body part"
+  BodyPart_LBicep:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Show left bicep body part"
+  BodyPart_LFArm:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Show left forearm body part"
+  BodyPart_LFoot:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Show left foot body part"
+  BodyPart_LHand:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Show left hand body part"
+  BodyPart_LShin:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Show left shin body part"
+  BodyPart_LShoul:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Show left shoulder body part"
+  BodyPart_LThigh:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Show left thigh body part"
+  BodyPart_Neck:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Show neck body part"
+  BodyPart_Pelvis:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  BodyPart_RBicep:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  BodyPart_RFArm:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  BodyPart_RHand:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  BodyPart_RShin:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  BodyPart_RShoul:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  BodyPart_RThigh:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  BodyPart_Torso:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  Cha:
+    type: unsigned_int
+    field_type: byte
+  ChallengeRating:
+    type: float
+    field_type: float
+  ClassList:
+    type: collection
+    field_type: list
+    include_struct_id: false
+    struct_id: 2
+  Color_Hair:
+    $ref: defaults.color_semantic
+  Color_Skin:
+    $ref: defaults.color_semantic
+  Color_Tattoo1:
+    $ref: defaults.color_semantic
+  Color_Tattoo2:
+    $ref: defaults.color_semantic
+  Comment:
+    type: string
+    field_type: cexostring
+  Con:
+    type: unsigned_int
+    field_type: byte
+  Conversation:
+    type: reference
+    transform: reference
+    target_type: conversation
+    field_type: resref
+  CRAdjust:
+    type: signed_int
+    field_type: int
+  CurrentHitPoints:
+    type: signed_int
+    field_type: short
+  DecayTime:
+    type: unsigned_int
+    field_type: dword
+  Deity:
+    type: string
+    field_type: cexostring
+  Description:
+    $ref: defaults.locstring_val
+  Dex:
+    type: unsigned_int
+    field_type: byte
+  Disarmable:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  Equip_ItemList:
+    type: collection
+    field_type: list
+    preserve_struct_id_as: Slot
+    include_struct_id: false
+    struct_id_transform: equipment_slot_semantic
+    fields:
+      EquippedRes:
+        type: string
+        field_type: resref
+  ItemList:
+    type: collection
+    field_type: list
+    include_struct_id: false
+    fields:
+      InventoryRes:
+        type: string
+        field_type: resref
+  FactionID:
+    type: unsigned_int
+    field_type: word
+  FeatList:
+    type: collection
+    field_type: list
+    struct_id: 1
+    include_struct_id: false
+  FirstName:
+    $ref: defaults.locstring_val
+  fortbonus:
+    type: signed_int
+    field_type: short
+  Gender:
+    type: semantic_enum
+    field_type: byte
+    enum_map:
+      0: Male
+      1: Female
+  GoodEvil:
+    type: unsigned_int
+    field_type: byte
+  HitPoints:
+    type: signed_int
+    field_type: short
+  Int:
+    type: unsigned_int
+    field_type: byte
+  Interruptable:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  IsImmortal:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  IsPC:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  LastName:
+    $ref: defaults.locstring_val
+  LawfulChaotic:
+    type: unsigned_int
+    field_type: byte
+  Lootable:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  MaxHitPoints:
+    type: signed_int
+    field_type: short
+  NaturalAC: { type: unsigned_int, field_type: byte }   # not boolean, not short
+  NoPermDeath:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  PaletteID:
+    type: unsigned_int
+    field_type: byte
+  PerceptionRange:
+    type: unsigned_int
+    field_type: byte
+  Phenotype:
+    $ref: defaults.phenotype_semantic
+  Plot:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  PortraitId:
+    $ref: defaults.portrait_semantic
+  refbonus:
+    type: signed_int
+    field_type: short
+  ScriptAttacked:
+    $ref: defaults.script_ref
+    field_type: resref
+  ScriptDamaged:
+    $ref: defaults.script_ref
+    field_type: resref
+  ScriptDeath:
+    $ref: defaults.script_ref
+    field_type: resref
+  ScriptDialogue:
+    $ref: defaults.script_ref
+    field_type: resref
+  ScriptDisturbed:
+    $ref: defaults.script_ref
+    field_type: resref
+  ScriptEndRound:
+    $ref: defaults.script_ref
+    field_type: resref
+  ScriptHeartbeat:
+    $ref: defaults.script_ref
+    field_type: resref
+  ScriptOnBlocked:
+    $ref: defaults.script_ref
+    field_type: resref
+  ScriptOnNotice:
+    $ref: defaults.script_ref
+    field_type: resref
+  ScriptRested:
+    $ref: defaults.script_ref
+    field_type: resref
+  ScriptSpawn:
+    $ref: defaults.script_ref
+    field_type: resref
+  ScriptSpellAt:
+    $ref: defaults.script_ref
+    field_type: resref
+  ScriptUserDefine:
+    $ref: defaults.script_ref
+    field_type: resref
+  SkillList:
+    type: semantic_skills
+    field_type: list
+    transform: skills_list_lookup
+    include_struct_id: false
+  SoundSetFile:
+    $ref: defaults.soundset_semantic
+  SpecAbilityList:
+    type: collection
+    field_type: list
+    include_struct_id: false
+    fields:
+      SpellCasterLevel:
+        type: unsigned_int
+        field_type: byte
+      Spell:
+        $ref: defaults.spell_semantic
+      SpellFlags:
+        $ref: defaults.spell_flags_semantic
+        display_name: "Spell Status"
+  StartingPackage:
+    type: unsigned_int
+    field_type: byte
+  Str:
+    type: unsigned_int
+    field_type: byte
+  Tail:
+    type: unsigned_int
+    field_type: byte
+  Wings:
+    type: unsigned_int
+    field_type: byte
+  Subrace:
+    type: string
+    field_type: cexostring
+  Tag:
+    type: string
+    field_type: cexostring
+  Tail_New:
+    type: unsigned_int
+    field_type: dword
+  TemplateList:
+    type: collection
+    field_type: list
+  TemplateResRef:
+    type: reference
+    transform: reference
+    target_type: template
+    field_type: resref
+  WalkRate:
+    type: signed_int
+    field_type: int
+  willbonus:
+    type: signed_int
+    field_type: short
+  Wings_New:
+    type: unsigned_int
+    field_type: dword
+  Wis:
+    type: unsigned_int
+    field_type: byte
+
+field_order:
+  - Appearance_Head
+  - Appearance_Type
+  - ArmorPart_RFoot
+  - BodyBag
+  - BodyPart_Belt
+  - BodyPart_LBicep
+  - BodyPart_LFArm
+  - BodyPart_LFoot
+  - BodyPart_LHand
+  - BodyPart_LShin
+  - BodyPart_LShoul
+  - BodyPart_LThigh
+  - BodyPart_Neck
+  - BodyPart_Pelvis
+  - BodyPart_RBicep
+  - BodyPart_RFArm
+  - BodyPart_RHand
+  - BodyPart_RShin
+  - BodyPart_RShoul
+  - BodyPart_RThigh
+  - BodyPart_Torso
+  - Cha
+  - ChallengeRating
+  - ClassList
+  - Color_Hair
+  - Color_Skin
+  - Color_Tattoo1
+  - Color_Tattoo2
+  - Comment
+  - Con
+  - Conversation
+  - CRAdjust
+  - CurrentHitPoints
+  - DecayTime
+  - Deity
+  - Description
+  - Dex
+  - Disarmable
+  - Equip_ItemList
+  - FactionID
+  - FeatList
+  - FirstName
+  - fortbonus
+  - Gender
+  - GoodEvil
+  - HitPoints
+  - Int
+  - Interruptable
+  - IsImmortal
+  - IsPC
+  - LastName
+  - LawfulChaotic
+  - Lootable
+  - MaxHitPoints
+  - NaturalAC
+  - NoPermDeath
+  - PaletteID
+  - PerceptionRange
+  - Phenotype
+  - Plot
+  - PortraitId
+  - Race
+  - refbonus
+  - ScriptAttacked
+  - ScriptDamaged
+  - ScriptDeath
+  - ScriptDialogue
+  - ScriptDisturbed
+  - ScriptEndRound
+  - ScriptHeartbeat
+  - ScriptOnBlocked
+  - ScriptOnNotice
+  - ScriptRested
+  - ScriptSpawn
+  - ScriptSpellAt
+  - ScriptUserDefine
+  - SkillList
+  - SoundSetFile
+  - SpecAbilityList
+  - StartingPackage
+  - Str
+  - Subrace
+  - Tag
+  - Tail
+  - Tail_New
+  - TemplateList
+  - TemplateResRef
+  - WalkRate
+  - willbonus
+  - Wings
+  - Wings_New
+  - Wis
+
+collections: {}
+references: {}
+hierarchy: {}

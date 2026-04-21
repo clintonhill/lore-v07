@@ -1,0 +1,18 @@
+---
+# Virtual type for placeables placed in areas
+# Note: inherits use_global_patterns from placeable base type
+
+metadata:
+  description: "Virtual type for placeables placed in areas"
+  base_type: placeable
+
+additional_fields:
+  XPosition: { type: float, field_type: float }
+  YPosition: { type: float, field_type: float }
+  ZPosition: { type: float, field_type: float }
+  XOrientation: { type: float, field_type: float }
+  YOrientation: { type: float, field_type: float }
+  ZOrientation: { type: float, field_type: float }
+  Bearing: { type: float, field_type: float }
+  Appearance: { type: unsigned_int, field_type: dword }  # Ensure dword for placeables in GIT
+  Type: { type: unsigned_int, field_type: byte }  # Override global pattern for placeables in GIT

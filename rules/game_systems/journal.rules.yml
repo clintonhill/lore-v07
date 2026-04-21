@@ -1,0 +1,53 @@
+---
+# 📔 Journal - Quest and story entries for module
+
+metadata:
+  description: "📔 Journal - Quest and story entries for module"
+  data_type: 'JRL '
+  extension: jrl
+  use_global_patterns: false  # Don't use global patterns - journal has specific field types
+
+fields:
+  Categories:
+    type: collection
+    field_type: list
+    description: "List of journal quest categories"
+    fields:
+      Comment:
+        type: string
+        field_type: cexostring
+      EntryList:
+        type: collection
+        field_type: list
+        fields:
+          End:
+            type: unsigned_int
+            field_type: word
+          ID:
+            type: unsigned_int
+            field_type: dword
+          Text:
+            type: localized_string
+            field_type: cexolocstring
+      Name:
+        type: localized_string
+        field_type: cexolocstring
+      Picture:
+        type: unsigned_int
+        field_type: word
+      Priority:
+        type: unsigned_int
+        field_type: dword  # Important: dword, not byte
+      Tag:
+        type: string
+        field_type: cexostring
+      XP:
+        type: unsigned_int
+        field_type: dword  # Important: dword, not byte
+
+field_order:
+  - Categories
+
+collections: {}
+references: {}
+hierarchy: {}

@@ -1,0 +1,56 @@
+---
+# Hybrid rules for area_comments (Area comments)
+
+metadata:
+  description: "Hybrid rules for area_comments (Area comments)"
+  data_type: 'GIC '
+  extension: gic
+  use_global_patterns: true
+
+fields:
+  Creature List:
+    type: collection
+    field_type: list
+  Door List:
+    type: collection
+    field_type: list
+  Encounter List:
+    type: collection
+    field_type: list
+  List:
+    type: collection
+    field_type: list
+  Placeable List:
+    type: collection
+    field_type: list
+  SoundList:
+    type: collection
+    field_type: list
+  StoreList:
+    type: collection
+    field_type: list
+  TriggerList:
+    type: collection
+    field_type: list
+  WaypointList:
+    type: collection
+    field_type: list
+  AreaProperties:
+    type: object
+    field_type: struct
+    description: "Area properties struct from GIT file"
+
+field_order:
+  - AreaProperties
+  - Creature List
+  - Door List
+  - Encounter List
+  - List
+  - Placeable List
+  - SoundList
+  - StoreList
+  - TriggerList
+  - WaypointList
+
+collections: {}
+references: {}

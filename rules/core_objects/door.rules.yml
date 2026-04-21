@@ -1,0 +1,171 @@
+---
+# Door Template - Entryways, passages, and barriers with locks, traps, and transition logic
+
+metadata:
+  description: "Door Template - Entryways, passages, and barriers with locks, traps, and transition logic"
+  data_type: 'UTD '
+  extension: utd
+  use_global_patterns: true
+
+fields:
+  # Appearance & Identity
+  Appearance:
+    type: unsigned_int
+    field_type: dword
+    description: "Visual appearance model ID"
+  Description:
+    type: localized_string
+    field_type: cexolocstring
+    transform: simple_locstring_transform
+    description: "Door description text"
+  Comment:
+    type: string
+    field_type: cexostring
+    description: "Designer comments and notes"
+
+  # Lock & Key System
+  AutoRemoveKey:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Remove key after unlocking"
+  CloseLockDC:
+    type: unsigned_int
+    field_type: byte
+    description: "Difficulty to re-lock the door"
+  KeyName:
+    type: string
+    field_type: cexostring
+    description: "Required key item tag"
+
+  # Combat & Destruction
+  CurrentHP:
+    type: signed_int
+    field_type: short
+    description: "Current hit points"
+  HP:
+    type: signed_int
+    field_type: short
+    description: "Maximum hit points"
+  Hardness:
+    type: unsigned_int
+    field_type: byte
+    description: "Damage reduction value"
+  Faction:
+    type: unsigned_int
+    field_type: dword
+    description: "Faction allegiance"
+
+  # Trap System
+  DisarmDC:
+    type: unsigned_int
+    field_type: byte
+    description: "Difficulty to disarm traps"
+
+  # Interaction
+  Conversation:
+    type: resource_reference
+    field_type: resref
+    description: "Dialog when clicked"
+  Interruptable:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Can interrupt door animations"
+  HasInventory:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Door contains items"
+  KeyRequired:     { type: boolean, transform: int_to_bool, field_type: byte }
+  Lockable:        { type: boolean, transform: int_to_bool, field_type: byte }
+  Locked:          { type: boolean, transform: int_to_bool, field_type: byte }
+  LocName:         { type: localized_string, field_type: cexolocstring, transform: simple_locstring_transform }
+  OpenLockDC:      { type: unsigned_int, field_type: byte }
+  PaletteID:       { type: unsigned_int, field_type: byte }
+  Plot:            { type: boolean, transform: int_to_bool, field_type: byte }
+  PortraitId:      { type: unsigned_int, field_type: word }
+  Ref:             { type: boolean, transform: int_to_bool, field_type: byte }
+  Static:          { type: boolean, transform: int_to_bool, field_type: byte }
+  Tag:             { type: string, field_type: cexostring }
+  TemplateResRef:  { type: resource_reference, field_type: resref }
+  TrapDetectable:  { type: boolean, transform: int_to_bool, field_type: byte }
+  TrapDetectDC:    { type: unsigned_int, field_type: byte }
+  TrapDisarmable:  { type: boolean, transform: int_to_bool, field_type: byte }
+  TrapFlag:        { type: boolean, transform: int_to_bool, field_type: byte }
+  TrapOneShot:     { type: boolean, transform: int_to_bool, field_type: byte }
+  TrapType:        { type: unsigned_int, field_type: byte }
+  Will:            { type: unsigned_int, field_type: byte }
+  Fort:            { type: unsigned_int, field_type: byte }
+  AnimationState:  { type: unsigned_int, field_type: byte }
+  LinkedToFlags:   { type: unsigned_int, field_type: byte }
+  OnClick:         { type: resource_reference, field_type: resref }
+  OnClose:         { type: resource_reference, field_type: resref }
+  OnDamaged:       { type: resource_reference, field_type: resref }
+  OnDeath:         { type: resource_reference, field_type: resref }
+  OnDisarm:        { type: resource_reference, field_type: resref }
+  OnFailToOpen:    { type: resource_reference, field_type: resref }
+  OnHeartbeat:     { type: resource_reference, field_type: resref }
+  OnLock:          { type: resource_reference, field_type: resref }
+  OnMeleeAttacked: { type: resource_reference, field_type: resref }
+  OnOpen:          { type: resource_reference, field_type: resref }
+  OnSpellCastAt:   { type: resource_reference, field_type: resref }
+  OnTrapTriggered: { type: resource_reference, field_type: resref }
+  OnUnlock:        { type: resource_reference, field_type: resref }
+  OnUserDefined:   { type: resource_reference, field_type: resref }
+
+field_order:
+  - Appearance
+  - AutoRemoveKey
+  - CloseLockDC
+  - Comment
+  - Conversation
+  - CurrentHP
+  - Description
+  - DisarmDC
+  - Faction
+  - Hardness
+  - HasInventory
+  - HP
+  - Interruptable
+  - KeyName
+  - KeyRequired
+  - Lockable
+  - Locked
+  - LocName
+  - OpenLockDC
+  - PaletteID
+  - Plot
+  - PortraitId
+  - Ref
+  - Static
+  - Tag
+  - TemplateResRef
+  - TrapDetectable
+  - TrapDetectDC
+  - TrapDisarmable
+  - TrapFlag
+  - TrapOneShot
+  - TrapType
+  - Will
+  - Fort
+  - AnimationState
+  - LinkedToFlags
+  - OnClick
+  - OnClose
+  - OnDamaged
+  - OnDeath
+  - OnDisarm
+  - OnFailToOpen
+  - OnHeartbeat
+  - OnLock
+  - OnMeleeAttacked
+  - OnOpen
+  - OnSpellCastAt
+  - OnTrapTriggered
+  - OnUnlock
+  - OnUserDefined
+
+collections: {}
+references: {}
+hierarchy: {}

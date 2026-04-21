@@ -1,0 +1,14 @@
+---
+# Character template transformation rules (CHR files)
+
+metadata:
+  description: "Hybrid rules for character_template (Character template)"
+  data_type: 'CHR '
+  extension: chr
+  use_global_patterns: true
+
+fields: {}
+field_order: []
+collections: {}
+references: {}
+hierarchy: {}

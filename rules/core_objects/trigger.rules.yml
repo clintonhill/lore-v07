@@ -1,0 +1,78 @@
+---
+# Hybrid rules for trigger (Trigger template)
+
+metadata:
+  description: "Hybrid rules for trigger (Trigger template)"
+  data_type: 'UTT '
+  extension: utt
+  use_global_patterns: true
+
+fields:
+  Comment:         { type: string, field_type: cexostring }
+  Cursor:          { type: unsigned_int, field_type: byte }
+  AutoRemoveKey:   { type: unsigned_int, field_type: byte }
+  HighlightHeight: { type: float, field_type: float }
+  DisarmDC:        { type: unsigned_int, field_type: byte }
+  Faction:         { type: unsigned_int, field_type: dword }
+  GenericType:     { type: unsigned_int, field_type: byte }
+  Highlight:       { type: boolean, transform: int_to_bool, field_type: byte }
+  KeyName:         { type: string, field_type: cexostring }
+  KeyRequired:     { type: boolean, transform: int_to_bool, field_type: byte }
+  LinkTo:          { type: string, field_type: cexostring }
+  LinkedToFlags:   { type: unsigned_int, field_type: byte }
+  LocalizedName:   { $ref: defaults.locstring_val }
+  PaletteID:       { type: unsigned_int, field_type: byte }
+  TrapDetectable:  { type: boolean, transform: int_to_bool, field_type: byte }
+  TrapDetectDC:    { type: unsigned_int, field_type: byte }
+  TrapDisarmable:  { type: boolean, transform: int_to_bool, field_type: byte }
+  TrapFlag:        { type: boolean, transform: int_to_bool, field_type: byte }
+  TrapOneShot:     { type: boolean, transform: int_to_bool, field_type: byte }
+  TrapType:        { type: unsigned_int, field_type: byte }
+  Type:            { type: signed_int, field_type: int }
+  Tag:             { type: string, field_type: cexostring }
+  TemplateResRef:  { type: resource_reference, field_type: resref }
+  VertexList:      { type: collection, field_type: list }   # geometry
+  OnClick:         { type: resource_reference, field_type: resref }
+  OnDisarm:        { type: resource_reference, field_type: resref }
+  OnEnter:         { type: resource_reference, field_type: resref }
+  OnExit:          { type: resource_reference, field_type: resref }
+  OnHeartbeat:     { type: resource_reference, field_type: resref }
+  OnTrapTriggered: { type: resource_reference, field_type: resref }
+  OnUserDefined:   { type: resource_reference, field_type: resref }
+
+field_order:
+  - Comment
+  - Cursor
+  - AutoRemoveKey
+  - HighlightHeight
+  - DisarmDC
+  - Faction
+  - GenericType
+  - Highlight
+  - KeyName
+  - KeyRequired
+  - LinkTo
+  - LinkedToFlags
+  - LocalizedName
+  - PaletteID
+  - TrapDetectable
+  - TrapDetectDC
+  - TrapDisarmable
+  - TrapFlag
+  - TrapOneShot
+  - TrapType
+  - Type
+  - Tag
+  - TemplateResRef
+  - VertexList
+  - OnClick
+  - OnDisarm
+  - OnEnter
+  - OnExit
+  - OnHeartbeat
+  - OnTrapTriggered
+  - OnUserDefined
+
+collections: {}
+references: {}
+hierarchy: {}

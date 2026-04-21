@@ -1,0 +1,241 @@
+---
+# 🏛️ Module Definition - Complete adventure module with metadata, areas, and game settings
+
+metadata:
+  description: "🏛️ Module Definition - Complete adventure module with metadata, areas, and game settings"
+  data_type: 'IFO '
+  extension: ifo
+  use_global_patterns: true
+
+# 🎮 Module Configuration & Metadata
+fields:
+  # 📋 Basic Information
+  Mod_Description:
+    type: localized_string
+    field_type: cexolocstring
+    description: "Module description and story summary"
+  Mod_Creator_ID:
+    type: signed_int
+    field_type: int
+    description: "Module creator identification"
+  Expansion_Pack:
+    type: unsigned_int
+    field_type: word
+    description: "Required expansion pack"
+
+  # 🌍 World & Areas
+  Mod_Area_list:
+    type: collection
+    field_type: list
+    description: "List of all areas in the module"
+
+  # 🕐 Time & Calendar Settings
+  Mod_DawnHour:
+    type: unsigned_int
+    field_type: byte
+    description: "Hour when dawn begins (0-23)"
+  Mod_DuskHour:
+    type: unsigned_int
+    field_type: byte
+  Mod_Entry_Area:
+    type: resource_reference
+    field_type: resref
+  Mod_Entry_Dir_X:
+    type: float
+    field_type: float
+  Mod_Entry_Dir_Y:
+    type: float
+    field_type: float
+  Mod_Entry_X:
+    type: float
+    field_type: float
+  Mod_Entry_Y:
+    type: float
+    field_type: float
+  Mod_Entry_Z:
+    type: float
+    field_type: float
+  Mod_Expan_List:
+    type: collection
+    field_type: list
+  Mod_GVar_List:
+    type: collection
+    field_type: list
+  Mod_HakList:
+    type: collection
+    field_type: list
+  Mod_ID:
+    type: binary_data
+    field_type: void
+  Mod_IsSaveGame:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  Mod_MinGameVer:
+    type: string
+    field_type: cexostring
+  Mod_MinPerHour:
+    type: unsigned_int
+    field_type: byte
+  Mod_Name:
+    type: localized_string
+    field_type: cexolocstring
+    transform: simple_locstring_transform
+  Mod_OnAcquirItem:
+    type: resource_reference
+    field_type: resref
+  Mod_OnActvtItem:
+    type: resource_reference
+    field_type: resref
+  Mod_OnClientEntr:
+    type: resource_reference
+    field_type: resref
+  Mod_OnClientLeav:
+    type: resource_reference
+    field_type: resref
+  Mod_OnCutsnAbort:
+    type: resource_reference
+    field_type: resref
+  Mod_OnHeartbeat:
+    type: resource_reference
+    field_type: resref
+  Mod_OnModLoad:
+    type: resource_reference
+    field_type: resref
+  Mod_OnModStart:
+    type: resource_reference
+    field_type: resref
+  Mod_OnPlrChat:
+    type: resource_reference
+    field_type: resref
+  Mod_OnPlrDeath:
+    type: resource_reference
+    field_type: resref
+  Mod_OnPlrDying:
+    type: resource_reference
+    field_type: resref
+  Mod_OnPlrEqItm:
+    type: resource_reference
+    field_type: resref
+  Mod_OnPlrLvlUp:
+    type: resource_reference
+    field_type: resref
+  Mod_OnPlrRest:
+    type: resource_reference
+    field_type: resref
+  Mod_OnPlrUnEqItm:
+    type: resource_reference
+    field_type: resref
+  Mod_OnNuiEvent:
+    type: resource_reference
+    field_type: resref
+  Mod_OnPlrGuiEvt:
+    type: resource_reference
+    field_type: resref
+  Mod_OnPlrTarget:
+    type: resource_reference
+    field_type: resref
+  Mod_OnPlrTileAct:
+    type: resource_reference
+    field_type: resref
+  Mod_DefaultBic:
+    type: resource_reference
+    field_type: resref
+  Mod_PartyControl:
+    type: signed_int
+    field_type: int
+  Mod_OnSpawnBtnDn:
+    type: resource_reference
+    field_type: resref
+  Mod_OnUnAqreItem:
+    type: resource_reference
+    field_type: resref
+  Mod_OnUsrDefined:
+    type: resource_reference
+    field_type: resref
+  Mod_StartDay:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  Mod_StartHour:
+    type: unsigned_int
+    field_type: byte
+  Mod_StartMonth:
+    type: unsigned_int
+    field_type: byte
+  Mod_StartMovie:
+    type: resource_reference
+    field_type: resref
+  Mod_StartYear:
+    type: unsigned_int
+    field_type: dword
+  Mod_Tag:
+    type: string
+    field_type: cexostring
+  Mod_Version:
+    type: unsigned_int
+    field_type: dword
+  Mod_XPScale:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  VarTable:
+    type: collection
+    field_type: list
+    transform: semantic_vartable
+    header: '# 📊 Variables & Quest Data'
+
+field_order:
+  - Expansion_Pack
+  - Mod_Area_list
+  - Mod_CacheNSSList
+  - Mod_Creator_ID
+  - Mod_CustomTlk
+  - Mod_CutSceneList
+  - Mod_DawnHour
+  - Mod_Description
+  - Mod_DuskHour
+  - Mod_Entry_Area
+  - Mod_Entry_Dir_X
+  - Mod_Entry_Dir_Y
+  - Mod_Entry_X
+  - Mod_Entry_Y
+  - Mod_Entry_Z
+  - Mod_Expan_List
+  - Mod_GVar_List
+  - Mod_HakList
+  - Mod_ID
+  - Mod_IsSaveGame
+  - Mod_MinGameVer
+  - Mod_MinPerHour
+  - Mod_Name
+  - Mod_OnAcquirItem
+  - Mod_OnActvtItem
+  - Mod_OnClientEntr
+  - Mod_OnClientLeav
+  - Mod_OnCutsnAbort
+  - Mod_OnHeartbeat
+  - Mod_OnModLoad
+  - Mod_OnModStart
+  - Mod_OnPlrChat
+  - Mod_OnPlrDeath
+  - Mod_OnPlrDying
+  - Mod_OnPlrEqItm
+  - Mod_OnPlrLvlUp
+  - Mod_OnPlrRest
+  - Mod_OnPlrUnEqItm
+  - Mod_OnSpawnBtnDn
+  - Mod_OnUnAqreItem
+  - Mod_OnUsrDefined
+  - Mod_StartDay
+  - Mod_StartHour
+  - Mod_StartMonth
+  - Mod_StartMovie
+  - Mod_StartYear
+  - Mod_Tag
+  - Mod_Version
+  - Mod_XPScale
+
+collections: {}
+references: {}
+hierarchy: {}

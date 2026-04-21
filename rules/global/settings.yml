@@ -1,0 +1,14 @@
+---
+version: '0.7'
+description: Lore v0.7 transformation settings - directory-structured rules
+
+settings:
+  semantic_mode: true
+  resolve_tlk: true
+  resolve_2da: true
+  max_depth: unlimited
+  byte_for_byte: true
+  enable_virtual_types: true
+  enable_semantic_grouping: true
+  unknown_field_fallback: cexostring
+  field_name_transformations: true

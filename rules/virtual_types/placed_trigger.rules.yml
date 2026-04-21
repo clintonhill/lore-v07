@@ -1,0 +1,20 @@
+---
+# Virtual type for triggers placed in areas
+
+metadata:
+  description: "Virtual type for triggers placed in areas"
+  base_type: trigger
+
+additional_fields:
+  XPosition: { type: float, field_type: float }
+  YPosition: { type: float, field_type: float }
+  ZPosition: { type: float, field_type: float }
+  XOrientation: { type: float, field_type: float }
+  YOrientation: { type: float, field_type: float }
+  ZOrientation: { type: float, field_type: float }
+  Type: { type: unsigned_int, field_type: int }  # Override to use int in GIT files
+  Geometry:
+    type: semantic_geometry
+    field_type: list
+    transform: geometry_points
+    description: List of points defining the trigger shape

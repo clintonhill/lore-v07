@@ -1,0 +1,16 @@
+---
+# Virtual type for items in inventory
+
+metadata:
+  description: "Virtual type for items in inventory"
+  use_global_patterns: true
+
+fields: {}
+
+field_order: []
+
+collections: {}
+
+references: {}
+
+hierarchy: {}

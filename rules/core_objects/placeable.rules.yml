@@ -1,0 +1,255 @@
+---
+# Placeable Object - Interactive furniture, containers, and environmental objects with scripts and inventory
+
+metadata:
+  description: "Placeable Object - Interactive furniture, containers, and environmental objects with scripts and inventory"
+  data_type: 'UTP '
+  extension: utp
+  use_global_patterns: true
+
+virtual_fields:
+  ItemList:
+    subdirectory: inventory
+    virtual_type: inventory_item
+    file_prefix: item
+    description: "Items contained within the placeable"
+
+fields:
+  # Appearance & Animation
+  Appearance:
+    type: unsigned_int
+    field_type: dword
+    description: "Visual appearance model ID"
+  AnimationState:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Start with animation playing"
+
+  # Death & Destruction
+  BodyBag:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Acts as a lootable corpse"
+
+  # Lock & Key System
+  AutoRemoveKey:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Remove key after unlocking"
+    field_type: byte
+  CloseLockDC:   { type: unsigned_int, field_type: byte }   # not boolean
+  Comment:
+    type: string
+    field_type: cexostring
+  Conversation:
+    type: resource_reference
+    field_type: resref
+  CurrentHP:
+    type: signed_int
+    field_type: short
+  Description:
+    type: localized_string
+    field_type: cexolocstring
+    transform: simple_locstring_transform
+  DisarmDC:
+    type: unsigned_int
+    field_type: byte
+  Faction:
+    type: unsigned_int
+    field_type: dword
+  Fort:
+    type: unsigned_int
+    field_type: byte
+  Hardness:
+    type: unsigned_int
+    field_type: byte
+  HasInventory:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  HP:
+    type: signed_int
+    field_type: short
+  Interruptable:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  KeyName:
+    type: string
+    field_type: cexostring
+  KeyRequired:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  Lockable:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  Locked:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  LocName:
+    type: localized_string
+    field_type: cexolocstring
+    transform: simple_locstring_transform
+  OnClick:
+    type: resource_reference
+    field_type: resref
+  OnClosed:
+    type: resource_reference
+    field_type: resref
+  OnDamaged:
+    type: resource_reference
+    field_type: resref
+  OnDeath:
+    type: resource_reference
+    field_type: resref
+  OnDisarm:
+    type: resource_reference
+    field_type: resref
+  OnHeartbeat:
+    type: resource_reference
+    field_type: resref
+  OnInvDisturbed:
+    type: resource_reference
+    field_type: resref
+  OnLock:
+    type: resource_reference
+    field_type: resref
+  OnMeleeAttacked:
+    type: resource_reference
+    field_type: resref
+  OnOpen:
+    type: resource_reference
+    field_type: resref
+  OnSpellCastAt:
+    type: resource_reference
+    field_type: resref
+  OnTrapTriggered:
+    type: resource_reference
+    field_type: resref
+  OnUnlock:
+    type: resource_reference
+    field_type: resref
+  OnUsed:
+    type: resource_reference
+    field_type: resref
+  OnUserDefined:
+    type: resource_reference
+    field_type: resref
+  OpenLockDC:
+    type: unsigned_int
+    field_type: byte
+  PaletteID:
+    type: unsigned_int
+    field_type: byte
+  Plot:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  PortraitId:
+    type: unsigned_int
+    field_type: word
+  Ref:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  Static:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  Tag:
+    type: string
+    field_type: cexostring
+  TemplateResRef:
+    type: reference
+    transform: reference
+    target_type: template
+    field_type: resref
+  TrapDetectable:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  TrapDetectDC:  { type: unsigned_int, field_type: byte }   # not boolean
+  TrapDisarmable:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  TrapFlag:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  TrapOneShot:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  TrapType:      { type: unsigned_int, field_type: byte }   # not boolean
+  Type:          { type: unsigned_int, field_type: byte }   # not boolean
+  Useable:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  Will:          { type: unsigned_int, field_type: byte }   # keep
+
+field_order:
+  - AnimationState
+  - Appearance
+  - AutoRemoveKey
+  - BodyBag
+  - CloseLockDC
+  - Comment
+  - Conversation
+  - CurrentHP
+  - Description
+  - DisarmDC
+  - Faction
+  - Fort
+  - Hardness
+  - HasInventory
+  - HP
+  - Interruptable
+  - KeyName
+  - KeyRequired
+  - Lockable
+  - Locked
+  - LocName
+  - OnClick
+  - OnClosed
+  - OnDamaged
+  - OnDeath
+  - OnDisarm
+  - OnHeartbeat
+  - OnInvDisturbed
+  - OnLock
+  - OnMeleeAttacked
+  - OnOpen
+  - OnSpellCastAt
+  - OnTrapTriggered
+  - OnUnlock
+  - OnUsed
+  - OnUserDefined
+  - OpenLockDC
+  - PaletteID
+  - Plot
+  - PortraitId
+  - Ref
+  - Static
+  - Tag
+  - TemplateResRef
+  - TrapDetectable
+  - TrapDetectDC
+  - TrapDisarmable
+  - TrapFlag
+  - TrapOneShot
+  - TrapType
+  - Type
+  - Useable
+  - Will
+
+collections: {}
+references: {}
+hierarchy: {}

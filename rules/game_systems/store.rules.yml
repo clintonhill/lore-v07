@@ -1,0 +1,52 @@
+---
+# Hybrid rules for store (Store template)
+
+metadata:
+  description: "Hybrid rules for store (Store template)"
+  data_type: 'UTM '
+  extension: utm
+  use_global_patterns: true
+
+fields:
+  BlackMarket:     { type: boolean, transform: int_to_bool, field_type: byte }
+  Comment:         { type: string, field_type: cexostring }
+  ID:              { type: unsigned_int, field_type: byte }
+  IdentifyPrice:   { type: signed_int, field_type: int }
+  MarkDown:        { type: signed_int, field_type: int }
+  BM_MarkDown:     { type: signed_int, field_type: int }
+  MarkUp:          { type: signed_int, field_type: int }
+  MaxBuyPrice:     { type: signed_int, field_type: int }
+  OnOpenStore:     { type: resource_reference, field_type: resref }
+  OnCloseStore:    { type: resource_reference, field_type: resref }
+  PaletteID:       { type: unsigned_int, field_type: byte }
+  Plot:            { type: boolean, transform: int_to_bool, field_type: byte }
+  ResRef:          { type: resource_reference, field_type: resref }
+  StoreGold:       { type: signed_int, field_type: int }
+  StoreList:       { type: collection, field_type: list }  # inventory / categories
+  Tag:             { type: string, field_type: cexostring }
+  WillNotBuy:      { type: collection, field_type: list }
+  WillOnlyBuy:     { type: collection, field_type: list }
+
+field_order:
+  - BlackMarket
+  - Comment
+  - ID
+  - IdentifyPrice
+  - MarkDown
+  - BM_MarkDown
+  - MarkUp
+  - MaxBuyPrice
+  - OnOpenStore
+  - OnCloseStore
+  - PaletteID
+  - Plot
+  - ResRef
+  - StoreGold
+  - StoreList
+  - Tag
+  - WillNotBuy
+  - WillOnlyBuy
+
+collections: {}
+references: {}
+hierarchy: {}

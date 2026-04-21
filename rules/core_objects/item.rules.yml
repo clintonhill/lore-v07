@@ -1,0 +1,213 @@
+---
+# Item Template - Weapons, armor, potions, and all equipment with properties and enchantments
+
+metadata:
+  description: "Item Template - Weapons, armor, potions, and all equipment with properties and enchantments"
+  data_type: 'UTI '
+  extension: uti
+  use_global_patterns: true
+
+fields:
+  # Basic Identity & Economics
+  BaseItem:
+    $ref: defaults.base_item_semantic
+    description: "Base item type (sword, potion, armor, etc.)"
+  Cost:
+    type: unsigned_int
+    field_type: dword
+    description: "Base cost in gold pieces"
+  AddCost:
+    type: unsigned_int
+    field_type: dword
+    description: "Additional cost from magical properties"
+
+  # Descriptions & Text
+  Description:
+    type: localized_string
+    field_type: cexolocstring
+    transform: simple_locstring_transform
+    description: "Item description when unidentified"
+  DescIdentified:
+    type: localized_string
+    field_type: cexolocstring
+    transform: simple_locstring_transform
+    description: "Item description when identified"
+  Comment:
+    type: string
+    field_type: cexostring
+    description: "Designer comments and notes"
+
+  # Usage & Charges
+  Charges:
+    type: unsigned_int
+    field_type: byte
+    description: "Number of charges/uses remaining"
+
+  # Item State & Flags
+  Cursed:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Item is cursed (cannot be removed)"
+  Identified:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  LocalizedName:
+    $ref: defaults.localized_name_semantic
+  ModelPart1:
+    type: unsigned_int
+    field_type: byte
+  PaletteID:
+    type: unsigned_int
+    field_type: byte
+  Plot:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  PropertiesList:
+    type: collection
+    field_type: list
+  StackSize:
+    type: unsigned_int
+    field_type: word
+  Stolen:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  VarTable:
+    type: collection
+    field_type: list
+    transform: semantic_vartable
+    header: '# Variables & Quest Data'
+    # Variable fields have dynamic types - let transformer infer based on Type field
+  xModelPart1:
+    type: unsigned_int
+    field_type: word
+  ModelPart2:
+    type: unsigned_int
+    field_type: byte
+  xModelPart2:
+    type: unsigned_int
+    field_type: word
+  ModelPart3:
+    type: unsigned_int
+    field_type: byte
+  xModelPart3:
+    type: unsigned_int
+    field_type: word
+  # Dialog fields
+  EntryList:
+    type: collection
+    field_type: list
+    include_struct_id: false
+    fields:
+      Delay:
+        type: unsigned_int
+        field_type: dword
+  ReplyList:
+    type: collection
+    field_type: list
+    include_struct_id: false
+    fields:
+      Delay:
+        type: unsigned_int
+        field_type: dword
+  Tag:
+    type: string
+    field_type: cexostring
+  TemplateResRef:
+    type: reference
+    transform: reference
+    target_type: template
+    field_type: resref
+  ArmorPart_Belt:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_LBicep:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_LFArm:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_LFoot:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_LHand: { $ref: defaults.armor_part_semantic }
+  ArmorPart_LShin:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_LShoul:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_LThigh:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_Neck:  { $ref: defaults.armor_part_semantic }
+  ArmorPart_Pelvis:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_RBicep:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_RFArm:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_RFoot:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_RHand: { $ref: defaults.armor_part_semantic }
+  ArmorPart_Robe:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_RShin:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_RShoul:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_RThigh:
+    $ref: defaults.armor_part_semantic
+  ArmorPart_Torso:
+    $ref: defaults.armor_part_semantic
+  # ensure only one copy each of these exists:
+  Cloth1Color:  { $ref: defaults.color_semantic }
+  Cloth2Color:  { $ref: defaults.color_semantic }
+  Leather1Color: { $ref: defaults.color_semantic }
+  Leather2Color: { $ref: defaults.color_semantic }
+  Metal1Color:  { $ref: defaults.color_semantic }
+  Metal2Color:  { $ref: defaults.color_semantic }
+
+field_order:
+  - AddCost
+  - ArmorPart_Belt
+  - ArmorPart_LBicep
+  - ArmorPart_LFArm
+  - ArmorPart_LFoot
+  - ArmorPart_LHand
+  - ArmorPart_LShin
+  - ArmorPart_LShoul
+  - ArmorPart_LThigh
+  - ArmorPart_Neck
+  - ArmorPart_Pelvis
+  - ArmorPart_RBicep
+  - ArmorPart_RFArm
+  - ArmorPart_RFoot
+  - ArmorPart_RHand
+  - ArmorPart_Robe
+  - ArmorPart_RShin
+  - ArmorPart_RShoul
+  - ArmorPart_RThigh
+  - ArmorPart_Torso
+  - BaseItem
+  - Charges
+  - Cloth1Color
+  - Cloth2Color
+  - Comment
+  - Cost
+  - Cursed
+  - DescIdentified
+  - Description
+  - Identified
+  - Leather1Color
+  - Leather2Color
+  - LocalizedName
+  - Metal1Color
+  - Metal2Color
+  - PaletteID
+  - Plot
+  - PropertiesList
+  - StackSize
+  - Stolen
+  - Tag
+  - TemplateResRef
+
+collections: {}
+references: {}
+hierarchy: {}

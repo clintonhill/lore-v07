@@ -1,0 +1,14 @@
+---
+# Character transformation rules (BIC files — player characters)
+
+metadata:
+  description: "Hybrid rules for character (Player character)"
+  data_type: 'BIC '
+  extension: bic
+  use_global_patterns: true
+
+fields: {}
+field_order: []
+collections: {}
+references: {}
+hierarchy: {}

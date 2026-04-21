@@ -1,0 +1,428 @@
+---
+# 🗺️ Area Definition - Complete area with terrain, lighting, and placed objects
+
+metadata:
+  description: "🗺️ Area Definition - Complete area with terrain, lighting, and placed objects"
+  data_type: 'ARE '
+  extension: are
+  use_global_patterns: true
+  companion_file: git   # Process corresponding .git file
+
+virtual_fields:
+  # 🧩 Terrain & Tiles
+  Tile_List:
+    subdirectory: tiles
+    virtual_type: tile
+    file_prefix: tile
+
+  # 🎭 Placed Objects (from GIT companion file)
+  Creature List:
+    subdirectory: creatures
+    virtual_type: placed_creature
+    file_prefix: creature
+  Door List:
+    subdirectory: doors
+    virtual_type: placed_door
+    file_prefix: door
+  Placeable List:
+    subdirectory: placeables
+    virtual_type: placed_placeable
+    file_prefix: placeable
+  TriggerList:
+    subdirectory: triggers
+    virtual_type: placed_trigger
+    file_prefix: trigger
+  WaypointList:
+    subdirectory: waypoints
+    virtual_type: placed_waypoint
+    file_prefix: waypoint
+  SoundList:
+    subdirectory: sounds
+    virtual_type: placed_sound
+    file_prefix: sound
+  StoreList:
+    subdirectory: stores
+    virtual_type: placed_store
+    file_prefix: store
+  Encounter List:
+    subdirectory: encounters
+    virtual_type: placed_encounter
+    file_prefix: encounter
+
+semantic_groups:
+  environment:
+    header: "🌦️ Environment & Weather"
+    order: 1
+    fields:
+      - ChanceLightning
+      - ChanceRain
+      - ChanceSnow
+      - WindPower
+  layout:
+    header: "📐 Area Layout & Dimensions"
+    order: 2
+    fields:
+      - Width
+      - Height
+      - Tileset
+      - Tile_List
+  lighting:
+    header: "🌅 Lighting & Day/Night"
+    order: 3
+    fields:
+      - DayNightCycle
+      - IsNight
+      - LightingScheme
+      - ShadowOpacity
+      - SkyBox
+      - SunAmbientColor
+      - SunDiffuseColor
+      - SunFogAmount
+      - SunFogColor
+      - SunShadows
+      - MoonAmbientColor
+      - MoonDiffuseColor
+      - MoonFogAmount
+      - MoonFogColor
+      - MoonShadows
+      - FogClipDist
+  identity:
+    header: "🏷️ Area Identity & Info"
+    order: 4
+    fields:
+      - Name
+      - Tag
+      - ResRef
+      - Comments
+      - LoadScreenID
+  scripts:
+    header: "🧠 Area Scripts & Events"
+    order: 5
+    fields:
+      - On Enter
+      - On Exit
+      - On Heartbeat
+      - On User Defined
+  gameplay:
+    header: "🎮 Gameplay Settings"
+    order: 6
+    fields:
+      - NoRest
+      - PlayerVsPlayer
+      - ModListenCheck
+      - ModSpotCheck
+  placed_objects:
+    header: "🏗️ Placed Objects & Content"
+    order: 7
+    fields:
+      - Creature List
+      - Door List
+      - Placeable List
+      - TriggerList
+      - WaypointList
+      - SoundList
+      - StoreList
+      - Encounter List
+  technical:
+    header: "🔧 Technical Properties"
+    order: 8
+    fields:
+      - Version
+      - ID
+      - Creator_ID
+      - Flags
+      - Expansion_List
+
+fields:
+  # 📏 Dimensions & Layout
+  Width:
+    type: signed_int
+    field_type: int
+    description: "Area width in tiles"
+  Height:
+    type: signed_int
+    field_type: int
+    description: "Area height in tiles"
+  Tileset:
+    type: resource_reference
+    field_type: resref
+    description: "Tileset used for area terrain"
+
+  # 🌦️ Weather & Environment
+  ChanceLightning:
+    type: signed_int
+    field_type: int
+    description: "Lightning chance percentage"
+  ChanceRain:
+    type: signed_int
+    field_type: int
+    description: "Rain chance percentage"
+  ChanceSnow:
+    type: signed_int
+    field_type: int
+    description: "Snow chance percentage"
+  WindPower:
+    type: signed_int
+    field_type: int
+    description: "Wind strength"
+
+  # 🌅 Day/Night & Lighting
+  DayNightCycle:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Enable day/night cycle"
+  IsNight:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Start in night mode"
+  LightingScheme:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Lighting calculation method"
+  ShadowOpacity:
+    type: unsigned_int
+    field_type: byte
+    description: "Shadow darkness (0-100)"
+
+  # ☀️ Sun Lighting
+  SunAmbientColor:
+    type: unsigned_int
+    field_type: dword
+    description: "Ambient light color during day"
+  SunDiffuseColor:
+    type: unsigned_int
+    field_type: dword
+    description: "Direct sunlight color"
+  SunFogAmount:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Fog density during day"
+  SunFogColor:
+    type: unsigned_int
+    field_type: dword
+    description: "Fog color during day"
+  SunShadows:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Cast shadows during day"
+
+  # 🌙 Moon Lighting
+  MoonAmbientColor:
+    type: unsigned_int
+    field_type: dword
+    description: "Ambient light color at night"
+  MoonDiffuseColor:
+    type: unsigned_int
+    field_type: dword
+    description: "Moonlight color"
+  MoonFogAmount:
+    type: unsigned_int
+    field_type: byte
+    description: "Fog density at night"
+  MoonFogColor:
+    type: unsigned_int
+    field_type: dword
+    description: "Fog color at night"
+  MoonShadows:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Cast shadows at night"
+
+  # 🌫️ Visual Effects
+  FogClipDist:
+    type: float
+    field_type: float
+    description: "Distance at which fog starts"
+  SkyBox:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Use custom skybox"
+
+  # 🎮 Gameplay Settings
+  NoRest:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Disable resting in this area"
+  PlayerVsPlayer:
+    type: unsigned_int
+    field_type: byte
+    description: "PvP mode configuration"
+  LoadScreenID:
+    type: unsigned_int
+    field_type: word
+    description: "Loading screen image ID"
+
+  # 🕵️ Skill Modifiers
+  ModListenCheck:
+    type: signed_int
+    field_type: int
+    description: "Area modifier to Listen checks"
+  ModSpotCheck:
+    type: signed_int
+    field_type: int
+    description: "Area modifier to Spot checks"
+
+  # 📋 Identification & Metadata
+  Name:
+    type: localized_string
+    field_type: cexolocstring
+    transform: simple_locstring_transform
+    description: "Area display name"
+  Tag:
+    type: string
+    field_type: cexostring
+    description: "Unique area identifier"
+  ResRef:
+    type: resource_reference
+    field_type: resref
+    description: "Resource reference name"
+  Comments:
+    type: string
+    field_type: cexostring
+    description: "Designer comments and notes"
+  Creator_ID:
+    type: signed_int
+    field_type: int
+    description: "Creator identification"
+  ID:
+    type: signed_int
+    field_type: int
+    description: "Unique area ID"
+  Version:
+    type: unsigned_int
+    field_type: dword
+    description: "Area file format version"
+  Flags:
+    type: unsigned_int
+    field_type: dword
+    description: "Area behavior flags"
+
+  # 🎬 Event Scripts
+  OnEnter:
+    type: resource_reference
+    field_type: resref
+    description: "Script fired when entering area"
+  OnExit:
+    type: resource_reference
+    field_type: resref
+    description: "Script fired when leaving area"
+  OnHeartbeat:
+    type: resource_reference
+    field_type: resref
+    description: "Script fired periodically"
+  OnUserDefined:
+    type: resource_reference
+    field_type: resref
+    description: "Custom user-defined event script"
+
+  # 📦 Content Collections
+  Expansion_List:
+    type: collection
+    field_type: list
+    description: "Expansion pack requirements"
+  Tile_List:
+    type: collection
+    field_type: list
+    description: "Area terrain tiles"
+
+  # 🎭 Placed Object Collections (from GIT companion file)
+  AreaProperties:
+    type: object
+    field_type: struct
+    description: "Area properties struct from GIT file"
+  Creature List:
+    type: collection
+    field_type: list
+    description: "Creatures placed in the area"
+  Door List:
+    type: collection
+    field_type: list
+    description: "Doors placed in the area"
+  Placeable List:
+    type: collection
+    field_type: list
+    description: "Placeables (objects) in the area"
+  TriggerList:
+    type: collection
+    field_type: list
+    description: "Triggers placed in the area"
+  WaypointList:
+    type: collection
+    field_type: list
+    description: "Waypoints and map pins in the area"
+  SoundList:
+    type: collection
+    field_type: list
+    description: "Ambient sounds in the area"
+  StoreList:
+    type: collection
+    field_type: list
+    description: "Shops and merchants in the area"
+  Encounter List:
+    type: collection
+    field_type: list
+    description: "Random encounters in the area"
+
+field_order:
+  - ChanceLightning
+  - ChanceRain
+  - ChanceSnow
+  - Comments
+  - Creator_ID
+  - DayNightCycle
+  - Expansion_List
+  - Flags
+  - FogClipDist
+  - Height
+  - ID
+  - IsNight
+  - LightingScheme
+  - LoadScreenID
+  - ModListenCheck
+  - ModSpotCheck
+  - MoonAmbientColor
+  - MoonDiffuseColor
+  - MoonFogAmount
+  - MoonFogColor
+  - MoonShadows
+  - Name
+  - NoRest
+  - OnEnter
+  - OnExit
+  - OnHeartbeat
+  - OnUserDefined
+  - PlayerVsPlayer
+  - ResRef
+  - ShadowOpacity
+  - SkyBox
+  - SunAmbientColor
+  - SunDiffuseColor
+  - SunFogAmount
+  - SunFogColor
+  - SunShadows
+  - Tag
+  - Tile_List
+  - Tileset
+  - Version
+  - Width
+  - WindPower
+  - Creature List
+  - Door List
+  - Placeable List
+  - TriggerList
+  - WaypointList
+  - SoundList
+  - StoreList
+  - Encounter List
+
+collections: {}
+references: {}
+hierarchy: {}

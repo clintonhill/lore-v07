@@ -1,0 +1,18 @@
+---
+# Virtual type for equipped items
+
+metadata:
+  description: "Virtual type for equipped items"
+  use_global_patterns: true
+
+fields:
+  EquippedRes:
+    $ref: defaults.resref_val
+
+field_order: []
+
+collections: {}
+
+references: {}
+
+hierarchy: {}

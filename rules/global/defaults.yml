@@ -1,0 +1,287 @@
+---
+# Named default templates referenced via $ref: defaults.<name>
+# Migrated from gff.xform.virtual.lore defaults block
+
+defaults:
+  # --- Primitive boolean types ---
+  bool_byte:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+  bool_word:
+    type: boolean
+    transform: int_to_bool
+    field_type: word
+  bool_dword:
+    type: boolean
+    transform: int_to_bool
+    field_type: dword
+  bool_int:
+    type: boolean
+    transform: int_to_bool
+    field_type: int
+  bool_short:
+    type: boolean
+    transform: int_to_bool
+    field_type: short
+
+  # --- Primitive unsigned integer types ---
+  uint_byte:
+    type: unsigned_int
+    field_type: byte
+  uint_word:
+    type: unsigned_int
+    field_type: word
+  uint_dword:
+    type: unsigned_int
+    field_type: dword
+  uint_int:
+    type: unsigned_int
+    field_type: int
+  uint_short:
+    type: unsigned_int
+    field_type: short
+
+  # --- Primitive signed integer types ---
+  sint_int:
+    type: signed_int
+    field_type: int
+  sint_short:
+    type: signed_int
+    field_type: short
+
+  # --- Primitive float types ---
+  float_val:
+    type: float
+    field_type: float
+  double_val:
+    type: double
+    field_type: double
+
+  # --- String / locstring types ---
+  string_val:
+    type: string
+    field_type: cexostring
+  locstring_val:
+    type: localized_string
+    field_type: cexolocstring
+    transform: simple_locstring_transform
+  localized_name_semantic:
+    type: semantic_locstring
+    field_type: cexolocstring
+    transform: localized_name_transform
+
+  # --- Reference types ---
+  resref_val:
+    type: reference
+    field_type: resref
+    transform: reference
+    target_type: item
+  script_ref:
+    type: reference
+    transform: reference
+    target_type: script
+  generic_ref:
+    type: reference
+    transform: reference
+    target_type: object
+
+  # --- Collection / struct types ---
+  collection_val:
+    type: collection
+    field_type: list
+    preserve_struct_id: true
+  struct_val:
+    type: object
+    field_type: struct
+  void_val:
+    type: binary_data
+    field_type: void
+  direct_val:
+    type: direct_value
+    field_type: direct
+
+  # --- Semantic 2DA + TLK lookup chains ---
+  base_item_semantic:
+    type: semantic_tlk_lookup
+    field_type: int
+    lookup_table: baseitems.2da
+    lookup_key: Name
+    tlk_file: dialog.tlk
+    fallback_value: Unknown Item
+    transform: base_item_tlk_lookup
+
+  race_semantic:
+    type: semantic_tlk_lookup
+    field_type: byte
+    lookup_table: racialtypes.2da
+    lookup_key: Name
+    tlk_file: dialog.tlk
+    fallback_value: Race
+    transform: generic_tlk_lookup
+
+  class_semantic:
+    type: semantic_tlk_lookup
+    field_type: int
+    lookup_table: classes.2da
+    lookup_key: Name
+    tlk_file: dialog.tlk
+    fallback_value: Class
+    transform: generic_tlk_lookup
+
+  appearance_semantic:
+    type: semantic_tlk_lookup
+    field_type: word
+    lookup_table: appearance.2da
+    lookup_key: Label
+    fallback_value: Appearance
+    transform: generic_tlk_lookup
+
+  spell_semantic:
+    type: semantic_tlk_lookup
+    field_type: word
+    lookup_table: spells.2da
+    lookup_key: Name
+    tlk_file: dialog.tlk
+    fallback_value: Spell
+    transform: generic_tlk_lookup
+
+  feat_semantic:
+    type: semantic_tlk_lookup
+    field_type: word
+    lookup_table: feat.2da
+    lookup_key: FEAT
+    tlk_file: dialog.tlk
+    fallback_value: Feat
+    transform: generic_tlk_lookup
+
+  gender_semantic:
+    type: simple_2da_lookup
+    field_type: byte
+    lookup_table: gender.2da
+    lookup_column: Name
+    fallback_value: Gender
+    transform: simple_2da_lookup
+
+  phenotype_semantic:
+    type: simple_2da_lookup
+    field_type: int
+    lookup_table: phenotype.2da
+    lookup_column: Name
+    fallback_value: Phenotype
+    transform: simple_2da_lookup
+
+  portrait_semantic:
+    type: simple_2da_lookup
+    field_type: word
+    lookup_table: portraits.2da
+    lookup_column: ResRef
+    fallback_value: Portrait
+    transform: simple_2da_lookup
+
+  soundset_semantic:
+    type: simple_2da_lookup
+    field_type: word
+    lookup_table: soundset.2da
+    lookup_column: Label
+    fallback_value: Sound Set
+    transform: simple_2da_lookup
+
+  # --- Semantic enum maps ---
+  color_semantic:
+    type: semantic_enum
+    field_type: byte
+    enum_map:
+      0: black
+      1: dark_gray
+      2: brown
+      3: dark_red
+      4: red
+      5: orange
+      6: yellow
+      7: light_green
+      8: green
+      9: dark_green
+      10: cyan
+      11: light_blue
+      12: blue
+      13: dark_blue
+      14: purple
+      15: magenta
+      16: pink
+      17: white
+      18: light_gray
+      19: gray
+      20: silver
+      21: gold
+    fallback_value: custom
+
+  spell_flags_semantic:
+    type: semantic_enum
+    field_type: byte
+    enum_map:
+      0: Not Ready
+      1: Ready
+      2: Spontaneous
+      3: Domain
+    fallback_value: Unknown
+
+  spell_metamagic_semantic:
+    type: semantic_enum
+    field_type: byte
+    enum_map:
+      0: None
+      1: Empower
+      2: Extend
+      4: Maximize
+      8: Quicken
+      16: Silent
+      32: Still
+      64: Persistent
+      128: Permanent
+    fallback_value: Custom
+
+  armor_part_semantic:
+    type: semantic_enum
+    field_type: byte
+    enum_map:
+      0: none
+      1: leather
+      2: studded_leather
+      3: chain_shirt
+      4: scale_mail
+      5: chainmail
+      6: splint_mail
+      7: banded_mail
+      8: half_plate
+      9: full_plate
+      10: hide
+      11: padded
+      16: chain_mail_2
+      17: plate_mail
+      50: robe
+    fallback_value: custom
+
+  equipment_slot_semantic:
+    type: semantic_enum
+    field_type: dword
+    enum_map:
+      0: Head
+      1: Chest
+      2: Boots
+      4: Arms
+      8: Right Hand
+      16: Left Hand
+      32: Cloak
+      64: Left Ring
+      128: Right Ring
+      256: Neck
+      512: Belt
+      1024: Arrows
+      2048: Bullets
+      4096: Bolts
+      32768: Creature Left Hand
+      65536: Creature Right Hand
+      131072: Creature Skin
+      262144: Creature Bite
+    fallback_value: Unknown Slot

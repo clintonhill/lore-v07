@@ -1,0 +1,32 @@
+---
+# Hybrid rules for waypoint (Waypoint template)
+
+metadata:
+  description: "Hybrid rules for waypoint (Waypoint template)"
+  data_type: 'UTW '
+  extension: utw
+  use_global_patterns: true
+
+fields:
+  Appearance:      { type: unsigned_int, field_type: byte }  # Waypoints use byte for appearance
+  HasMapNote:      { type: boolean, transform: int_to_bool, field_type: byte }
+  MapNote:         { type: localized_string, field_type: cexolocstring, transform: simple_locstring_transform }
+  MapNoteEnabled:  { type: boolean, transform: int_to_bool, field_type: byte }
+  PaletteID:       { type: unsigned_int, field_type: byte }
+  Tag:             { type: string, field_type: cexostring }
+  TemplateResRef:  { type: resource_reference, field_type: resref }
+  LocalizedName:   { type: localized_string, field_type: cexolocstring, transform: simple_locstring_transform }
+  Description:     { type: localized_string, field_type: cexolocstring, transform: simple_locstring_transform }
+  LinkedTo:        { type: string, field_type: cexostring }
+
+field_order:
+  - HasMapNote
+  - MapNote
+  - MapNoteEnabled
+  - PaletteID
+  - Tag
+  - TemplateResRef
+
+collections: {}
+references: {}
+hierarchy: {}

@@ -1,0 +1,283 @@
+---
+# Stub type rules — GFF types with no field-specific transformations.
+# These types rely entirely on global_patterns for field handling.
+# palette is the only stub with a field entry (MAIN via $ref: defaults.collection_val).
+
+stub_types:
+  palette:
+    description: "Hybrid rules for palette (Toolset palette)"
+    data_type: 'ITP '
+    extension: itp
+    use_global_patterns: true
+    fields:
+      MAIN:
+        $ref: defaults.collection_val
+    field_order:
+      - MAIN
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  campaign:
+    description: "Hybrid rules for campaign (Campaign data)"
+    data_type: 'CAM '
+    extension: cam
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  save_game:
+    description: "Hybrid rules for save_game (Save game)"
+    data_type: 'SAV '
+    extension: sav
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  gui_definition:
+    description: "Hybrid rules for gui_definition (GUI layout)"
+    data_type: 'GUI '
+    extension: gui
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  portrait:
+    description: "Hybrid rules for portrait (Portrait definition)"
+    data_type: 'PLT '
+    extension: plt
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  placeable_walkmesh:
+    description: "Hybrid rules for placeable_walkmesh (Placeable walkmesh)"
+    data_type: 'PWK '
+    extension: pwk
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  door_walkmesh:
+    description: "Hybrid rules for door_walkmesh (Door walkmesh)"
+    data_type: 'DWK '
+    extension: dwk
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  effect:
+    description: "Hybrid rules for effect (Effect definition)"
+    data_type: 'EFF '
+    extension: eff
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  generic_gff:
+    description: "Hybrid rules for generic_gff (Generic GFF file)"
+    data_type: 'GFF '
+    extension: gff
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  texture_info:
+    description: "Hybrid rules for texture_info (Texture information)"
+    data_type: 'UTX '
+    extension: utx
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  sound_set:
+    description: "Hybrid rules for sound_set (Sound set)"
+    data_type: 'SSF '
+    extension: ssf
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  letter:
+    description: "Hybrid rules for letter (Letter template)"
+    data_type: 'LTR '
+    extension: ltr
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  light:
+    description: "Hybrid rules for light (Light template)"
+    data_type: 'ULT '
+    extension: ult
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  walkmesh:
+    description: "Hybrid rules for walkmesh (Area walkmesh)"
+    data_type: 'WOK '
+    extension: wok
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  terrain_nwn2:
+    description: "Hybrid rules for terrain_nwn2 (NWN2 terrain)"
+    data_type: 'TRN '
+    extension: trn
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  terrain_texture:
+    description: "Hybrid rules for terrain_texture (Terrain texture)"
+    data_type: 'TRX '
+    extension: trx
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  model_data:
+    description: "Hybrid rules for model_data (Model database)"
+    data_type: 'MDB '
+    extension: mdb
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  spell_template:
+    description: "Hybrid rules for spell_template (Spell template)"
+    data_type: 'SPT '
+    extension: spt
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  special_effect:
+    description: "Hybrid rules for special_effect (Special effect)"
+    data_type: 'SEF '
+    extension: sef
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  particle_effect:
+    description: "Hybrid rules for particle_effect (Particle effect)"
+    data_type: 'PFX '
+    extension: pfx
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  billboard:
+    description: "Hybrid rules for billboard (Billboard definition)"
+    data_type: 'BBX '
+    extension: bbx
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  weapon_effect:
+    description: "Hybrid rules for weapon_effect (Weapon effect)"
+    data_type: 'WFX '
+    extension: wfx
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  gui_menu:
+    description: "Hybrid rules for gui_menu (GUI menu)"
+    data_type: 'UGM '
+    extension: ugm
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  room:
+    description: "Hybrid rules for room (Room template)"
+    data_type: 'URO '
+    extension: uro
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}
+
+  placed_effect:
+    description: "Hybrid rules for placed_effect (Placed effect)"
+    data_type: 'UPE '
+    extension: upe
+    use_global_patterns: true
+    fields: {}
+    field_order: []
+    collections: {}
+    references: {}
+    hierarchy: {}

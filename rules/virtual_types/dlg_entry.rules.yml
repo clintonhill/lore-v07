@@ -1,0 +1,36 @@
+---
+# Virtual type for conversation entries
+
+metadata:
+  description: "Virtual type for conversation entries"
+  use_global_patterns: true
+
+fields:
+  AnimLoop:    { type: unsigned_int, field_type: byte }
+  Animation:   { type: unsigned_int, field_type: dword }
+  Delay:       { type: unsigned_int, field_type: dword }
+  Index:       { type: unsigned_int, field_type: dword }
+  Quest:       { type: string, field_type: cexostring }
+  Script:      { type: resource_reference, field_type: resref }
+  Speaker:     { type: string, field_type: cexostring }
+  Sound:       { type: resource_reference, field_type: resref }
+  Text:        { $ref: defaults.locstring_val }
+  RepliesList: { type: collection, field_type: list }
+
+field_order:
+  - AnimLoop
+  - Animation
+  - Delay
+  - Index
+  - Quest
+  - Script
+  - Speaker
+  - Sound
+  - Text
+  - RepliesList
+
+collections: {}
+
+references: {}
+
+hierarchy: {}

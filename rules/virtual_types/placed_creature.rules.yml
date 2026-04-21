@@ -1,0 +1,33 @@
+---
+# Virtual type for creatures placed in areas
+
+metadata:
+  description: "Virtual type for creatures placed in areas"
+  base_type: creature
+
+additional_fields:
+  # Placement coordinates (added to creature base)
+  XPosition:
+    type: float
+    field_type: float
+    description: "X coordinate in area"
+  YPosition:
+    type: float
+    field_type: float
+    description: "Y coordinate in area"
+  ZPosition:
+    type: float
+    field_type: float
+    description: "Z coordinate (elevation)"
+  XOrientation:
+    type: float
+    field_type: float
+    description: "X axis rotation"
+  YOrientation:
+    type: float
+    field_type: float
+    description: "Y axis rotation"
+  ZOrientation:
+    type: float
+    field_type: float
+    description: "Z axis rotation (facing direction)"

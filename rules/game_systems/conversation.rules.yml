@@ -1,0 +1,225 @@
+---
+# Conversation Tree - Complete dialog system with NPC and player responses, conditions, and actions
+
+metadata:
+  description: "Conversation Tree - Complete dialog system with NPC and player responses, conditions, and actions"
+  data_type: 'DLG '
+  extension: dlg
+  use_global_patterns: true
+  enable_semantic_grouping: true
+
+fields:
+  # Core Dialog Structure
+  StartingList:
+    type: collection
+    field_type: list
+    description: "Root conversation entry IDs that begin the dialog"
+    display_name: "Starting Entries"
+  EntryList:
+    type: collection
+    field_type: list
+    description: "All NPC dialog entries with text and conditions"
+    display_name: "NPC Dialog"
+    include_struct_id: false
+    fields:
+      Delay:
+        type: unsigned_int
+        field_type: dword
+        display_name: "Response Delay"
+      Animation:
+        type: unsigned_int
+        field_type: dword
+        display_name: "Speaker Animation"
+      AnimLoop:
+        type: unsigned_int
+        field_type: byte
+        display_name: "Loop Animation"
+      Text:
+        type: localized_string
+        field_type: cexolocstring
+        display_name: "Dialog Text"
+      Speaker:
+        type: string
+        field_type: cexostring
+        display_name: "Speaker Name"
+      Script:
+        type: resource_reference
+        field_type: resref
+        display_name: "Action Script"
+      Sound:
+        type: resource_reference
+        field_type: resref
+        display_name: "Voice File"
+      Quest:
+        type: string
+        field_type: cexostring
+        display_name: "Journal Entry"
+      Comment:
+        type: string
+        field_type: cexostring
+        display_name: "Designer Notes"
+  ReplyList:
+    type: collection
+    field_type: list
+    description: "All player reply options with text and actions"
+    display_name: "Player Responses"
+    include_struct_id: false
+    fields:
+      Delay:
+        type: unsigned_int
+        field_type: dword
+        display_name: "Response Delay"
+      Animation:
+        type: unsigned_int
+        field_type: dword
+        display_name: "Player Animation"
+      AnimLoop:
+        type: unsigned_int
+        field_type: byte
+        display_name: "Loop Animation"
+      Text:
+        type: localized_string
+        field_type: cexolocstring
+        display_name: "Response Text"
+      Script:
+        type: resource_reference
+        field_type: resref
+        display_name: "Action Script"
+      Sound:
+        type: resource_reference
+        field_type: resref
+        display_name: "Voice File"
+      Quest:
+        type: string
+        field_type: cexostring
+        display_name: "Journal Entry"
+      Comment:
+        type: string
+        field_type: cexostring
+        display_name: "Designer Notes"
+
+  # Presentation & Audio Settings
+  PreventZoomIn:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Disable camera zoom during conversation"
+    display_name: "Prevent Camera Zoom In"
+  PreventZoomOut:
+    type: boolean
+    transform: int_to_bool
+    field_type: byte
+    description: "Disable camera zoom out during conversation"
+    display_name: "Prevent Camera Zoom Out"
+  AnimationState:
+    type: unsigned_int
+    field_type: dword
+    description: "Default animation state for speakers"
+    display_name: "Default Animation"
+  Sound:
+    type: resource_reference
+    field_type: resref
+    description: "Background sound or music during dialog"
+    display_name: "Background Sound"
+
+  # Dialog Timing
+  DelayEntry:
+    type: unsigned_int
+    field_type: dword
+    description: "Default delay between NPC dialog entries"
+    display_name: "NPC Response Delay"
+  DelayReply:
+    type: unsigned_int
+    field_type: dword
+    description: "Default delay between player replies"
+    display_name: "Player Response Delay"
+
+  # Conversation Flow Control
+  EndConversation:
+    type: resource_reference
+    field_type: resref
+    description: "Script to run when conversation ends normally"
+    display_name: "End Conversation Script"
+  EndConverAbort:
+    type: resource_reference
+    field_type: resref
+    description: "Script to run when conversation is aborted"
+    display_name: "Abort Conversation Script"
+
+  # Metadata & Organization
+  Comment:
+    type: string
+    field_type: cexostring
+    description: "Designer comments and notes"
+    display_name: "Designer Notes"
+  Tag:
+    type: string
+    field_type: cexostring
+    description: "Unique conversation identifier"
+    display_name: "Conversation ID"
+  NumWords:
+    type: unsigned_int
+    field_type: dword
+    description: "Total word count in conversation"
+    display_name: "Word Count"
+  TemplateResRef:
+    type: reference
+    transform: reference
+    target_type: template
+    field_type: resref
+    description: "Template resource reference"
+    display_name: "Template Reference"
+
+field_order:
+  - StartingList
+  - EntryList
+  - ReplyList
+  - DelayEntry
+  - DelayReply
+  - EndConversation
+  - EndConverAbort
+  - PreventZoomIn
+  - PreventZoomOut
+  - AnimationState
+  - Sound
+  - Tag
+  - NumWords
+  - Comment
+  - TemplateResRef
+
+semantic_groups:
+  dialog_content:
+    header: "Dialog Content"
+    order: 1
+    fields:
+      - StartingList
+      - EntryList
+      - ReplyList
+  timing:
+    header: "Timing & Flow Control"
+    order: 2
+    fields:
+      - DelayEntry
+      - DelayReply
+      - EndConversation
+      - EndConverAbort
+  presentation:
+    header: "Presentation & Audio"
+    order: 3
+    fields:
+      - PreventZoomIn
+      - PreventZoomOut
+      - AnimationState
+      - Sound
+  metadata:
+    header: "Metadata & Information"
+    order: 4
+    fields:
+      - Tag
+      - NumWords
+      - Comment
+      - TemplateResRef
+
+collections: {}
+references: {}
+hierarchy: {}

@@ -1,0 +1,100 @@
+---
+# All CamelCase → Human Readable field name mappings
+# Migrated from gff.xform.virtual.lore field_name_mappings block
+
+field_name_mappings:
+  # General
+  "AddCost": "Add Cost"
+  "BaseItem": "Base Item"
+  "StackSize": "Stack Size"
+  "DescIdentified": "Description Identified"
+  "LocalizedName": "Localized Name"
+  "TemplateResRef": "Template ResRef"
+  "PropertiesList": "Properties List"
+
+  # Armor part transformations
+  "ArmorPart_Belt": "Armor Part Belt"
+  "ArmorPart_LBicep": "Armor Part Left Bicep"
+  "ArmorPart_LFArm": "Armor Part Left Forearm"
+  "ArmorPart_LFoot": "Armor Part Left Foot"
+  "ArmorPart_LHand": "Armor Part Left Hand"
+  "ArmorPart_LShin": "Armor Part Left Shin"
+  "ArmorPart_LShoul": "Armor Part Left Shoulder"
+  "ArmorPart_LThigh": "Armor Part Left Thigh"
+  "ArmorPart_Neck": "Armor Part Neck"
+  "ArmorPart_Pelvis": "Armor Part Pelvis"
+  "ArmorPart_RBicep": "Armor Part Right Bicep"
+  "ArmorPart_RFArm": "Armor Part Right Forearm"
+  "ArmorPart_RFoot": "Armor Part Right Foot"
+  "ArmorPart_RHand": "Armor Part Right Hand"
+  "ArmorPart_Robe": "Armor Part Robe"
+  "ArmorPart_RShin": "Armor Part Right Shin"
+  "ArmorPart_RShoul": "Armor Part Right Shoulder"
+  "ArmorPart_RThigh": "Armor Part Right Thigh"
+  "ArmorPart_Torso": "Armor Part Torso"
+
+  # Body part transformations
+  "BodyPart_Belt": "Body Part Belt"
+  "BodyPart_LBicep": "Body Part Left Bicep"
+  "BodyPart_LFArm": "Body Part Left Forearm"
+  "BodyPart_LFoot": "Body Part Left Foot"
+  "BodyPart_LHand": "Body Part Left Hand"
+  "BodyPart_LShin": "Body Part Left Shin"
+  "BodyPart_LShoul": "Body Part Left Shoulder"
+  "BodyPart_LThigh": "Body Part Left Thigh"
+  "BodyPart_Neck": "Body Part Neck"
+  "BodyPart_Pelvis": "Body Part Pelvis"
+  "BodyPart_RBicep": "Body Part Right Bicep"
+  "BodyPart_RFArm": "Body Part Right Forearm"
+  "BodyPart_RHand": "Body Part Right Hand"
+  "BodyPart_RShin": "Body Part Right Shin"
+  "BodyPart_RShoul": "Body Part Right Shoulder"
+  "BodyPart_RThigh": "Body Part Right Thigh"
+  "BodyPart_Torso": "Body Part Torso"
+
+  # Color transformations
+  "Cloth1Color": "Cloth Color 1"
+  "Cloth2Color": "Cloth Color 2"
+  "Leather1Color": "Leather Color 1"
+  "Leather2Color": "Leather Color 2"
+  "Metal1Color": "Metal Color 1"
+  "Metal2Color": "Metal Color 2"
+
+  # Spell-related transformations
+  "MemorizedList0": "Cantrips"
+  "MemorizedList1": "Level 1 Spells"
+  "MemorizedList2": "Level 2 Spells"
+  "MemorizedList3": "Level 3 Spells"
+  "MemorizedList4": "Level 4 Spells"
+  "MemorizedList5": "Level 5 Spells"
+  "MemorizedList6": "Level 6 Spells"
+  "MemorizedList7": "Level 7 Spells"
+  "MemorizedList8": "Level 8 Spells"
+  "MemorizedList9": "Level 9 Spells"
+  "SpellFlags": "Spell Status"
+  "SpellMetaMagic": "Spell Metamagic"
+
+  # Script field transformations
+  "OnHeartbeat": "On Heartbeat"
+  "OnUserDefined": "On User Defined"
+  "OnEnter": "On Enter"
+  "OnExit": "On Exit"
+  "OnClick": "On Click"
+  "OnOpen": "On Open"
+  "OnClose": "On Close"
+  "OnUsed": "On Used"
+  "OnDeath": "On Death"
+  "OnSpawn": "On Spawn"
+  "OnAttacked": "On Attacked"
+  "OnDamaged": "On Damaged"
+
+  # Appearance fields
+  "Appearance_Type": "Appearance Type"
+  "Appearance_Head": "Appearance Head"
+
+  # Internal / metadata fields
+  "__struct_id": "Struct Type"
+  "CurrentHitPoints": "Current Hit Points"
+  "MaxHitPoints": "Max Hit Points"
+  "PaletteID": "Palette ID"
+  "PortraitId": "Portrait ID"

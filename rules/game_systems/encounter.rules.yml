@@ -1,0 +1,54 @@
+---
+# Hybrid rules for encounter (Encounter template)
+
+metadata:
+  description: "Hybrid rules for encounter (Encounter template)"
+  data_type: 'UTE '
+  extension: ute
+  use_global_patterns: true
+
+fields:
+  Active:          { type: boolean, transform: int_to_bool, field_type: byte }
+  Difficulty:      { type: unsigned_int, field_type: byte }
+  DifficultyIndex: { type: unsigned_int, field_type: byte }
+  Faction:         { type: unsigned_int, field_type: dword }
+  MaxCreatures:    { type: signed_int, field_type: int }
+  PlayerOnly:      { type: boolean, transform: int_to_bool, field_type: byte }
+  RecCreatures:    { type: signed_int, field_type: int }
+  Reset:           { type: boolean, transform: int_to_bool, field_type: byte }
+  ResetTime:       { type: signed_int, field_type: int }
+  Respawns:        { type: unsigned_int, field_type: byte }
+  CreatureList:    { type: collection, field_type: list }       # creature blueprints
+  Tag:             { type: string, field_type: cexostring }
+  TemplateResRef:  { type: resource_reference, field_type: resref }
+  VertexList:      { type: collection, field_type: list }       # trigger polygon
+  OnEntered:       { type: resource_reference, field_type: resref }
+  OnExhausted:     { type: resource_reference, field_type: resref }
+  OnExit:          { type: resource_reference, field_type: resref }
+  OnHeartbeat:     { type: resource_reference, field_type: resref }
+  OnUserDefined:   { type: resource_reference, field_type: resref }
+
+field_order:
+  - Active
+  - Difficulty
+  - DifficultyIndex
+  - Faction
+  - MaxCreatures
+  - PlayerOnly
+  - RecCreatures
+  - Reset
+  - ResetTime
+  - Respawns
+  - CreatureList
+  - Tag
+  - TemplateResRef
+  - VertexList
+  - OnEntered
+  - OnExhausted
+  - OnExit
+  - OnHeartbeat
+  - OnUserDefined
+
+collections: {}
+references: {}
+hierarchy: {}
